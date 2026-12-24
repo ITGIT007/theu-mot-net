@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="34efd57c3c91">
+<meta name="build" content="0a694b09b00b">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2a2f6b">
 <title>Thêu Một Nét – 60 Mẫu Thêu Biết Cử Động</title>
@@ -698,7 +698,8 @@ const STDG = {
   undo() { if (won) return; hintS = null; dead = false; if (!path.length) { cur = -1; return; } const [i, a] = path.pop(); used[i] = 0; cur = a; sfx.pull(); hudUp(); }
 };
 const deg = v => L.e.reduce((s, e) => s + (e[0] === v || e[1] === v ? 1 : 0), 0);
-const canGo = (a, b) => L.e.findIndex((e, i) => !used[i] && ((e[0] === a && e[1] === b) || (!e[2] && e[1] === a && e[0] === b)) && allow(i, b));
+const canGo = (a, b) => { // hai đường cùng nối a-b: ưu tiên đường một chiều, để dành đường đi được hai chiều
+  let r = -1; L.e.forEach((e, i) => { if (!used[i] && ((e[0] === a && e[1] === b) || (!e[2] && e[1] === a && e[0] === b)) && allow(i, b) && (r < 0 || (e[2] && !L.e[r][2]))) r = i; }); return r; };
 const exits = v => L.e.some((e, i) => !used[i] && ((e[0] === v && allow(i, e[1])) || (!e[2] && e[1] === v && allow(i, e[0]))));
 function nodeAt(x, y, k) { let b = -1, bd = Math.min(S * 0.46, 46) * (k || 1); PX.forEach(([a, c], i) => { const d = Math.hypot(x - a, y - c); if (d < bd) { bd = d; b = i; } }); return b; }
 function whyNot(a, b) { if (L.l && b === L.l[0] && !seenV(L.l[1])) toast('🔒 Nút này đang khoá. Đi qua nút 🔑 trước nhé!', 2200); else if (L.s && L.e.some((e, i) => !used[i] && (e[0] === a && e[1] === b || e[1] === a && e[0] === b))) toast(seenV(L.s[0]) ? '🧵 Kim đang xâu chỉ xanh, không thêu được đường vàng nữa.' : '🧵 Đi qua cuộn chỉ rồi mới thêu được đường xanh.', 2200); else return; sfx.lock(); }
